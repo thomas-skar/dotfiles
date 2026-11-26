@@ -305,6 +305,8 @@ later(function()
 
   vim.ui.select = ui_select -- reset vim.ui.select
 
+  -- TODO: lsp code action picker! bind to Ctrl-.
+
   map('n', '<S-C-h>', mp.builtin.help, 'Show help picker')
   map('n', '<C-b>', mp.builtin.buffers, 'Show buffer picker')
   map('n', '<leader>er', me.pickers.diagnostic, 'Show diagnostics picker')
