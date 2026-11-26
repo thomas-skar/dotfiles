@@ -12,6 +12,7 @@
         programs.fish.shellAbbrs = {
           jotta = "jotta-cli";
           jst = "jotta-cli sync trigger";
+          jstd = "jottad & jotta-cli sync trigger && killall jottad";
         };
       }
     ];
