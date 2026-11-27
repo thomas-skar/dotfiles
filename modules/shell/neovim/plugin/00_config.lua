@@ -4,6 +4,9 @@ Config.tabline = 'mini'
 ---@type "mini"|"custom"|nil
 Config.statusline = 'mini'
 
+---@type "mini"|"custom"|nil
+Config.statuscolumn = 'mini'
+
 ---@type "visual"|"mini"|nil
 Config.surround = 'visual'
 

@@ -48,7 +48,7 @@ later(function()
     'nixd',
     'ruff',
     'ty',
-    'basedpyright',
+    -- 'basedpyright',
     'taplo',
     'tombi',
     'tsc',

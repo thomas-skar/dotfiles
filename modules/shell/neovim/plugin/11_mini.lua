@@ -1,7 +1,9 @@
 -- DOCS: https://nvim-mini.org/MiniMax/configs/nvim-0.12/
 
-local now, later, maybe, map = Config.now, Config.later, Config.maybe, Config.map
-local basics, tabline, surround, files = Config.basics, Config.tabline, Config.surround, Config.files
+local now, later, maybe, map, add = Config.now, Config.later, Config.maybe, Config.map, Config.plugins.add
+local basics, tabline, surround, files, statuscolumn = Config.basics, Config.tabline, Config.surround, Config.files, Config.statuscolumn
+
+now(function() add { 'https://github.com/nvim-mini/mini.nvim' } end)
 
 -- TODO: mini.cmdline?
 -- TODO: mini.sessions?
@@ -54,7 +56,10 @@ now(function()
 end)
 
 -- mini.statuscolumn
-now(function() require('mini.statuscolumn').setup { dim_inactive = false } end)
+now(function()
+  if statuscolumn ~= 'mini' then return end
+  require('mini.statuscolumn').setup { dim_inactive = false }
+end)
 
 -- mini.statusline
 now(function() require('mini.statusline').setup() end)

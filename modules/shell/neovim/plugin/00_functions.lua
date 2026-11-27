@@ -13,7 +13,7 @@ end
 ---@see vim.api.nvim_create_augroup
 Config.augroup = vim.api.nvim_create_augroup('custom', { clear = true })
 
----@param event vim.api.keyset.events
+---@param event vim.api.keyset.events|vim.api.keyset.events[]
 ---@param pattern string|string[]
 ---@param callback fun(args: vim.api.keyset.create_autocmd.callback_args): boolean?
 ---@param desc string
