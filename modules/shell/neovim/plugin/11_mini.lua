@@ -3,10 +3,8 @@
 local now, later, maybe, map, add = Config.now, Config.later, Config.maybe, Config.map, Config.plugins.add
 local basics, tabline, surround, files, statuscolumn = Config.basics, Config.tabline, Config.surround, Config.files, Config.statuscolumn
 
+-- mini
 now(function() add { 'https://github.com/nvim-mini/mini.nvim' } end)
-
--- TODO: mini.cmdline?
--- TODO: mini.sessions?
 
 -- mini.basics
 now(function()
@@ -31,6 +29,9 @@ now(function()
 
   map('n', '<leader>nh', notify.show_history, 'Show notification history')
 end)
+
+-- mini.sessions
+now(function() require('mini.sessions').setup() end)
 
 -- mini.starter
 now(function()
@@ -110,6 +111,12 @@ now(function()
   end
 end)
 
+-- mini.completion
+maybe(function()
+  require('mini.completion').setup()
+  vim.g.minicompletion_disable = true -- TODO fix compat issues
+end)
+
 -- mini.files
 maybe(function()
   if files ~= 'mini' then return end
@@ -171,6 +178,12 @@ later(function()
       { mode = 'n', keys = '<C-k>' },
     },
   }
+end)
+
+-- mini.cmdline
+later(function()
+  require('mini.cmdline').setup {}
+  vim.g.minicmdline_disable = true -- TODO fix compat issues
 end)
 
 -- mini.comment
@@ -236,6 +249,12 @@ later(function() require('mini.jump').setup {} end)
 
 -- mini.jump2d
 later(function() require('mini.jump2d').setup {} end)
+
+-- mini.keymap
+later(function()
+  require('mini.keymap').setup {}
+  -- TODO
+end)
 
 -- mini.map
 later(function()
@@ -346,3 +365,6 @@ end)
 
 -- mini.trailspace
 later(function() require('mini.trailspace').setup {} end)
+
+-- mini.visits
+later(function() require('mini.visits').setup {} end)
