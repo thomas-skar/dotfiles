@@ -115,6 +115,9 @@ later(function()
     term = {
       enabled = false,
     },
+    snippets = {
+      preset = 'mini_snippets',
+    },
   }
 
   if copilot then

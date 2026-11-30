@@ -320,6 +320,24 @@ later(function()
   map('n', '<leader>hi', me.pickers.hipatterns, 'Show hipatterns picker')
 end)
 
+-- mini.snippets
+later(function()
+  local snippets = require 'mini.snippets'
+  snippets.setup {
+    snippets = {
+      snippets.gen_loader.from_runtime('**/*.json', { runtimepath = true }),
+      -- friendly snippets?
+      snippets.gen_loader.from_lang {
+        lang_patterns = {
+          tex = { 'latex/**/*.json', '**/latex.json' },
+          plaintex = { 'latex/**/*.json', '**/latex.json' },
+          markdown_inline = { 'markdown.json' },
+        },
+      },
+    },
+  }
+end)
+
 -- mini.surround
 later(function()
   if surround ~= 'mini' then return end
