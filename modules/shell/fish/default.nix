@@ -5,6 +5,7 @@
       generateCompletions = true;
       preferAbbrs = true;
       shellAbbrs = {
+        copy = "fish_clipboard_copy";
         # ls
         ls = "ls -l";
         lsa = "ls -la";
