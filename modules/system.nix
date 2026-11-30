@@ -74,6 +74,7 @@ let
     vim
     k8s
     fzf
+    argo
     witr
     fish
     bash
@@ -97,6 +98,7 @@ let
     ripgrep
     gh-dash
     vi-mongo
+    argonaut
     starship
     fastfetch
     television
