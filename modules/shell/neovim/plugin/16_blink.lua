@@ -84,6 +84,7 @@ later(function()
       default = { 'lsp', 'path', 'snippets', 'buffer' },
       per_filetype = {
         lua = { inherit_defaults = true, 'lazydev' },
+        org = { 'orgmode' },
       },
       providers = {
         cmdline = {
@@ -102,6 +103,12 @@ later(function()
           opts = {
             friendly_snippets = true,
           },
+        },
+        -- TODO: check if orgmode plugin is installed/ active
+        orgmode = {
+          name = 'Orgmode',
+          module = 'orgmode.org.autocompletion.blink',
+          fallbacks = { 'buffer' },
         },
       },
     },

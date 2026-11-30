@@ -58,6 +58,20 @@ P.onchange = function(plugin_name, kinds, callback, desc)
   end, desc)
 end
 
+---@param plugin_name string
+---@return boolean
+P.get = function(plugin_name)
+  local plugins = vim.pack.get { plugin_name }
+  return #plugins > 0 or false
+end
+
+---@param plugin_name string
+---@return boolean
+P.is_active = function(plugin_name)
+  local plugins = vim.pack.get { plugin_name }
+  return #plugins > 0 and plugins[1].active or false
+end
+
 P.open_tree = function() end
 P.open_file_explorer = function() end
 
