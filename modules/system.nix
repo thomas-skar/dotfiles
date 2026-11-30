@@ -62,6 +62,7 @@ let
     librewolf
     door-knocker
     microsoft-edge
+    system-config-printer
 
     # shell tools, etc
     gh
