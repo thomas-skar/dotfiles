@@ -31,6 +31,7 @@ later(function()
     default_component_configs = {
       indent = {
         with_markers = true,
+        enabled = true,
       },
       name = {
         trailing_slash = true,
@@ -53,7 +54,7 @@ later(function()
       group_empty_dirs = true,
       follow_current_file = {
         enabled = true,
-        leave_dirs_open = false,
+        leave_dirs_open = true,
       },
       hijack_netrw_behavior = 'open_default',
       use_libuv_file_watcher = true,

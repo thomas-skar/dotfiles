@@ -1,7 +1,7 @@
 -- DOCS: https://nvim-mini.org/MiniMax/configs/nvim-0.12/
 
-local now, later, maybe, map, add = Config.now, Config.later, Config.maybe, Config.map, Config.plugins.add
-local basics, tabline, surround, files, statuscolumn = Config.basics, Config.tabline, Config.surround, Config.files, Config.statuscolumn
+local now, later, maybe, map, add, autocmd = Config.now, Config.later, Config.maybe, Config.map, Config.plugins.add, Config.new_autocmd
+local basics, tabline, surround, files, statuscolumn, tree = Config.basics, Config.tabline, Config.surround, Config.files, Config.statuscolumn, Config.tree
 
 -- mini
 now(function() add { 'https://github.com/nvim-mini/mini.nvim' } end)
@@ -236,9 +236,17 @@ end)
 later(function()
   local indentscope = require 'mini.indentscope'
   indentscope.setup {
-    draw = { delay = 0, animation = indentscope.gen_animation.none() },
-    options = { indent_at_cursor = true, try_as_border = true },
+    draw = {
+      delay = 0,
+      animation = indentscope.gen_animation.none(),
+    },
+    options = {
+      indent_at_cursor = true,
+      try_as_border = true,
+    },
   }
+
+  if tree == 'neo-tree' then autocmd('FileType', 'neo-tree', function() vim.b.miniindentscope_disable = true end, 'Disable mini.indentscope in neo-tree') end
 end)
 
 -- mini.input
