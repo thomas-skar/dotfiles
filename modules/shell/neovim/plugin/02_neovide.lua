@@ -1,7 +1,7 @@
 if not vim.g.neovide then return end
 
 -- font
-vim.o.guifont = 'Iosevka Custom:h12'
+vim.o.guifont = 'IosevkaCustom Nerd Font:h12'
 
 -- window animations
 vim.g.neovide_position_animation_length = 0

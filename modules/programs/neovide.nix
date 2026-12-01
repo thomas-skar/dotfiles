@@ -17,7 +17,7 @@
           startup-message-capture = true;
           wayland-app-id = "neovide";
           font = {
-            normal = [ "Iosevka Custom" ];
+            normal = [ "IosevkaCustom Nerd Font" ];
             size = 12.0;
             hinting = "full";
             edging = "antialias";
