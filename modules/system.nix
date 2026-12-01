@@ -60,6 +60,7 @@ let
     epiphany
     qalculate
     librewolf
+    libreoffice
     door-knocker
     microsoft-edge
     system-config-printer
