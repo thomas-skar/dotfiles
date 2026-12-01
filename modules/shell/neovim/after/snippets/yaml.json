@@ -1,9 +1,11 @@
 {
   "yaml-schema": {
+    "desc": "yaml-language-server schema line",
     "prefix": ["schema", "yaml-schema", "json-schema"],
     "body": ["# yaml-language-server: \\$schema=", "---"]
   },
   "github-workflow": {
+    "desc": "github workflow snippet",
     "prefix": ["gh-workflow", "github-workflow"],
     "body": [
       "# yaml-language-server: \\$schema=https://www.schemastore.org/github-workflow.json",
@@ -26,6 +28,7 @@
     ]
   },
   "kubernetes-route": {
+    "desc": "kubernetes gateway api route snippet",
     "prefix": "k8s-route",
     "body": [
       "---",
