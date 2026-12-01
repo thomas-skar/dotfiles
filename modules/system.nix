@@ -44,8 +44,12 @@ let
     git
     ssh
     gtk
-    fonts
     displays
+
+    # font (settings)
+    fonts
+    fonts-apple
+    fonts-iosevka
 
     # programs
     foot
