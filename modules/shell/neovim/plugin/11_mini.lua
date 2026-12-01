@@ -353,7 +353,6 @@ later(function()
   snippets.setup {
     snippets = {
       snippets.gen_loader.from_runtime('**/*.json', { runtimepath = true }),
-      -- friendly snippets?
       snippets.gen_loader.from_lang {
         lang_patterns = {
           tex = { 'latex/**/*.json', '**/latex.json' },
@@ -362,7 +361,16 @@ later(function()
         },
       },
     },
+    expand = { insert = function(snippet, _) vim.snippet.expand(snippet.body) end },
   }
+
+  autocmd('User', 'MiniSnippetsSessionStart', function()
+    autocmd('ModeChanged', '*:n', function()
+      while snippets.session.get() do
+        snippets.session.stop()
+      end
+    end, 'Stop mini.snippets session once', { once = true })
+  end, 'Stop mini.snippets sessions')
 end)
 
 -- mini.surround

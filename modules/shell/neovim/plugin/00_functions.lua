@@ -17,14 +17,12 @@ Config.augroup = vim.api.nvim_create_augroup('custom', { clear = true })
 ---@param pattern string|string[]
 ---@param callback fun(args: vim.api.keyset.create_autocmd.callback_args): boolean?
 ---@param desc string
+---@param opts? vim.api.keyset.create_autocmd
+---@return integer
 ---@see vim.api.nvim_create_autocmd
-Config.new_autocmd = function(event, pattern, callback, desc)
-  vim.api.nvim_create_autocmd(event, {
-    desc = desc,
-    group = Config.augroup,
-    pattern = pattern,
-    callback = callback,
-  })
+Config.new_autocmd = function(event, pattern, callback, desc, opts)
+  local o = { desc = desc, group = Config.augroup, pattern = pattern, callback = callback }
+  return vim.api.nvim_create_autocmd(event, vim.tbl_extend('keep', o, opts or {}))
 end
 
 ---@param name string
