@@ -38,7 +38,7 @@ now(function()
   local starter = require 'mini.starter'
   starter.setup {
     autoopen = true,
-    evaluate_single = false,
+    evaluate_single = true, -- NOTE: neo-tree only opens @ enter key press
     items = {
       starter.sections.recent_files(10, true),
       { name = 'N: New file', action = 'enew', section = 'Shortcuts' },
@@ -50,6 +50,8 @@ now(function()
         section = 'Shortcuts',
       },
       { name = 'Q: Quit', action = 'qa', section = 'Shortcuts' },
+      { name = 'C: Close', action = 'lua MiniStarter.close()', section = 'Shortcuts' },
+      { name = 'A: Agenda', action = 'Org agenda', section = 'Shortcuts' },
     },
     header = '',
     footer = nil,
