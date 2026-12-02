@@ -87,7 +87,6 @@ let
     just
     mise
     btop
-    dive
     doxx
     dust
     tldr
