@@ -176,6 +176,11 @@ in
   flake.homeModules.home-configuration = {
     imports = homeModules ++ [ inputs.neovim.homeModules.default ];
 
+    custom = {
+      repo = "/home/thomas/code/dotfiles";
+      gram.enable = true;
+    };
+
     neovim = {
       enable = true;
       defaultEditor = true;

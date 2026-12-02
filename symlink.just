@@ -1,3 +1,4 @@
+# TODO: replace recipes w/ home.activation scripts: config.custom.repoPath = "/home/<username>/repo"
 
 [private]
 default:
@@ -18,22 +19,14 @@ script target source:
       ln -s "$(pwd)/{{ source }}" "$HOME/{{ target }}"
     end
 
-# TODO: directory script? for each in directory, do ...
-
-all: broot gram kitty labwc noctalia yazi zellij
+all: broot kitty labwc noctalia yazi zellij
 
 broot:
     just --justfile symlink.just script ".config/broot/conf.hjson" "modules/shell/broot/conf.hjson"
     just --justfile symlink.just script ".config/broot/verbs.hjson" "modules/shell/broot/verbs.hjson"
 
-# TODO: symlink each file
-
 fish:
     just --justfile symlink.just script ".config/fish/functions" "modules/shell/fish/functions"
-
-gram:
-    just --justfile symlink.just script ".config/gram/settings.jsonc" "modules/programs/gram/settings.jsonc"
-    just --justfile symlink.just script ".config/gram/keymap.jsonc" "modules/programs/gram/keymap.jsonc"
 
 kitty:
     just --justfile symlink.just script ".config/kitty/kitty.conf" "modules/programs/kitty/kitty.conf"
