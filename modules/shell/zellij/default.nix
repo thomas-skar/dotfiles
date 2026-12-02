@@ -1,25 +1,59 @@
 {
-  flake.homeModules.zellij = { pkgs, ... }: {
-    programs.zellij = {
-      enable = true;
-      enableBashIntegration = false;
-      enableFishIntegration = false;
-      enableZshIntegration = false;
-      plugins = [
-        pkgs.zellijPlugins.zjstatus
-        pkgs.zellijPlugins.zjframes
-      ];
-      layouts = {
-        custom = ./layout.kdl;
+  flake.homeModules.zellij =
+    {
+      lib,
+      config,
+      pkgs,
+      ...
+    }:
+    {
+      options.custom = {
+        zellij = lib.mkOption {
+          type = lib.types.bool;
+          default = true;
+        };
       };
-    };
 
-    xdg.configFile."zellij/config.kdl".source = ./config.kdl;
+      config =
+        let
+          cfg = config.custom;
+        in
+        lib.mkIf cfg.zellij {
+          programs.zellij = {
+            enable = true;
+            enableBashIntegration = false;
+            enableFishIntegration = false;
+            enableZshIntegration = false;
+            plugins = [
+              pkgs.zellijPlugins.zjstatus
+              pkgs.zellijPlugins.zjframes
+            ];
+            layouts = {
+              custom = ./layout.kdl; # TODO: symlink
+            };
+          };
 
-    programs.fish.shellAbbrs = {
-      ze = "zellij";
-      tm = "zellij";
-      tmux = "zellij";
+          xdg.configFile = lib.mkMerge [
+            (lib.mkIf (cfg.repo == "") {
+              "zellij/config.kdl" = {
+                source = ./config.kdl;
+                force = true;
+              };
+            })
+          ];
+
+          programs.fish.shellAbbrs = {
+            ze = "zellij";
+            tm = "zellij";
+            tmux = "zellij";
+          };
+
+          home.activation.zellij = lib.mkAfter ''
+            if [[ -n "${cfg.repo}" ]]; then
+              mkdir -p "$HOME/.config/zellij"
+              ln -sf "${cfg.repo}/modules/shell/zellij/config.kdl" "$HOME/.config/zellij/config.kdl"
+            fi
+          '';
+        };
     };
-  };
 }

@@ -9,32 +9,51 @@
     home-manager.sharedModules = [
       {
         imports = [ inputs.noctalia.homeModules.default ];
+      }
+    ];
+  };
 
-        # disabledModules = [
-        #   "programs/noctalia.nix"
-        #   "programs/noctalia"
-        # ];
+  flake.homeModules.noctalia = { lib, config, ... }: {
+    options.custom = {
+      noctalia = lib.mkOption {
+        type = lib.types.bool;
+        default = true;
+      };
+    };
 
+    config =
+      let
+        cfg = config.custom;
+      in
+      lib.mkIf cfg.noctalia {
         programs.noctalia = {
           enable = true;
           systemd.enable = false;
         };
 
-        xdg.configFile."noctalia/config.toml" = {
-          source = ./config.toml;
-          force = true;
-        };
-
-        xdg.configFile."noctalia/palettes/custom.json" = {
-          source = ./palette.json;
-          force = true;
-        };
+        xdg.configFile = lib.mkMerge [
+          (lib.mkIf (cfg.repo == "") {
+            "noctalia/config.toml".source = ./config.toml;
+          })
+          (lib.mkIf (cfg.repo == "") {
+            "noctalia/palettes/custom.json".source = ./palette.json;
+          })
+        ];
 
         xdg.desktopEntries."dev.noctalia.Noctalia" = {
           name = "Noctalia";
           noDisplay = true;
         };
-      }
-    ];
+
+        home.activation.noctalia = lib.mkAfter ''
+          if [[ -n "${cfg.repo}" ]]; then
+            mkdir -p "$HOME/.config/noctalia"
+            ln -sf "${cfg.repo}/modules/desktop/noctalia/config.toml" "$HOME/.config/noctalia/config.toml"
+            mkdir -p "$HOME/.config/noctalia/palettes"
+            ln -sf "${cfg.repo}/modules/desktop/noctalia/palette.json" "$HOME/.config/noctalia/palettes/custom.json"
+          fi
+        '';
+      };
   };
+
 }

@@ -40,6 +40,9 @@ let
   ];
 
   homeModules = with self.homeModules; [
+    # desktop
+    noctalia
+
     # settings
     git
     ssh
@@ -174,23 +177,29 @@ in
 
   # home(-manager) configuration
   flake.homeModules.home-configuration = {
-    imports = homeModules ++ [ inputs.neovim.homeModules.default ];
+    imports = homeModules ++ [ inputs.neovim.homeModules.default ]; # TODO: move
 
-    custom = {
-      repo = "/home/thomas/code/dotfiles";
-      gram.enable = true;
-    };
-
+    # TODO: neovim module
     neovim = {
       enable = true;
       defaultEditor = true;
       copilot = true;
       symlinkPath = "/home/thomas/code/nvim";
     };
+    # TODO: neovim module
     neovide = {
       enable = true;
       font = "IosevkaCustom Nerd Font";
       guiFont = "IosevkaCustom Nerd Font:h12";
+    };
+    # TODO: separate module
+    custom = {
+      repo = "/home/thomas/code/dotfiles";
+      gram = true;
+      kitty = true;
+      noctalia = true;
+      zellij = true;
+      labwc = true;
     };
 
     home = {

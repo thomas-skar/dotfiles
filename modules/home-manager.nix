@@ -13,7 +13,16 @@
     };
   };
 
-  flake.homeModules.home-manager = {
-    programs.home-manager.enable = true;
+  flake.homeModules.home-manager = { lib, ... }: {
+    options.custom = {
+      repo = lib.mkOption {
+        type = lib.types.str;
+        default = "";
+      };
+    };
+
+    config = {
+      programs.home-manager.enable = true;
+    };
   };
 }

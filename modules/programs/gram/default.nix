@@ -9,16 +9,9 @@
     }:
     {
       options.custom = {
-        repo = lib.mkOption {
-          type = lib.types.str;
-          default = "";
-        };
-
-        gram = {
-          enable = lib.mkOption {
-            type = lib.types.bool;
-            default = true;
-          };
+        gram = lib.mkOption {
+          type = lib.types.bool;
+          default = true;
         };
       };
 
@@ -26,9 +19,9 @@
         let
           cfg = config.custom;
         in
-        {
+        lib.mkIf cfg.gram {
           programs.gram = {
-            enable = cfg.gram.enable;
+            enable = true;
             extraPackages = [
               # language servers, formatters, etc
               pkgs.nil
@@ -59,10 +52,10 @@
           };
 
           xdg.configFile = lib.mkMerge [
-            (lib.mkIf (cfg.repo != "") {
+            (lib.mkIf (cfg.repo == "") {
               "gram/settings.jsonc".source = ./settings.jsonc;
             })
-            (lib.mkIf (cfg.repo != "") {
+            (lib.mkIf (cfg.repo == "") {
               "gram/keymap.jsonc".source = ./keymap.jsonc;
             })
           ];
@@ -94,7 +87,6 @@
               ln -sf "${cfg.repo}/modules/programs/gram/keymap.jsonc" "$HOME/.config/gram/keymap.jsonc"
             fi
           '';
-
         };
     };
 }
