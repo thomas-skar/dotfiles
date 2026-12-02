@@ -59,7 +59,6 @@ let
     kitty
     ghidra
     spotify
-    neovide
     ghostty
     epiphany
     qalculate
@@ -95,7 +94,6 @@ let
     sqlit
     xleak
     zoxide
-    neovim
     zellij
     direnv
     devenv
@@ -176,7 +174,19 @@ in
 
   # home(-manager) configuration
   flake.homeModules.home-configuration = {
-    imports = homeModules;
+    imports = homeModules ++ [ inputs.neovim.homeModules.default ];
+
+    neovim = {
+      enable = true;
+      defaultEditor = true;
+      copilot = true;
+      symlinkPath = "/home/thomas/code/nvim";
+    };
+    neovide = {
+      enable = true;
+      font = "IosevkaCustom Nerd Font";
+      guiFont = "IosevkaCustom Nerd Font:h12";
+    };
 
     home = {
       username = "thomas";

@@ -54,11 +54,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    run-or-raise = {
-      url = "git+https://codeberg.org/skarre-r/run-or-raise?ref=main";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     systems.url = "github:nix-systems/default";
 
     flake-utils = {
@@ -69,6 +64,16 @@
     flake-compat = {
       url = "github:nixos/flake-compat";
       flake = false;
+    };
+
+    run-or-raise = {
+      url = "git+https://codeberg.org/skarre-r/run-or-raise?ref=main";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    neovim = {
+      url = "git+https://codeberg.org/skarre-r/nvim?ref=main";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
 
   };

@@ -20,14 +20,15 @@ script target source:
 
 # TODO: directory script? for each in directory, do ...
 
-all: broot fish gram kitty labwc noctalia neovim yazi zellij
+all: broot gram kitty labwc noctalia yazi zellij
 
 broot:
     just --justfile symlink.just script ".config/broot/conf.hjson" "modules/shell/broot/conf.hjson"
     just --justfile symlink.just script ".config/broot/verbs.hjson" "modules/shell/broot/verbs.hjson"
 
-fish:
-    just --justfile symlink.just script ".config/fish/functions" "modules/shell/fish/functions"
+# # TODO: symlink each file
+# fish:
+#     just --justfile symlink.just script ".config/fish/functions" "modules/shell/fish/functions"
 
 gram:
     just --justfile symlink.just script ".config/gram/settings.jsonc" "modules/programs/gram/settings.jsonc"
@@ -42,10 +43,10 @@ labwc:
     just --justfile symlink.just script ".config/labwc/menu.xml" "modules/desktop/labwc/menu.xml"
     just --justfile symlink.just script ".local/share/themes/nix/labwc/themerc" "modules/desktop/labwc/themerc"
 
-neovim:
-    just --justfile symlink.just script ".config/nvim/init.lua" "modules/shell/neovim/init.lua"
-    just --justfile symlink.just script ".config/nvim/plugin" "modules/shell/neovim/plugin"
-    just --justfile symlink.just script ".config/nvim/after" "modules/shell/neovim/after"
+# neovim:
+#     just --justfile symlink.just script ".config/nvim/init.lua" "modules/shell/neovim/init.lua"
+#     just --justfile symlink.just script ".config/nvim/plugin" "modules/shell/neovim/plugin"
+#     just --justfile symlink.just script ".config/nvim/after" "modules/shell/neovim/after"
 
 noctalia:
     just --justfile symlink.just script ".config/noctalia/config.toml" "modules/desktop/noctalia/config.toml"
