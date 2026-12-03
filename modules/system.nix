@@ -217,6 +217,8 @@ in
   # system manager config(s)
   flake.systemConfigs.default = inputs.system-manager.lib.makeSystemConfig {
     modules = [ self.nixosModules.system-configuration ];
+
+    allowUnsupportedNixpkgs = true;
   };
 
   flake.systemConfigs.x86_64-linux.systemConfigs.default = self.systemConfigs.default;
