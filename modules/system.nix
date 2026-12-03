@@ -15,6 +15,7 @@ let
     broot = false;
     zellij = true;
     noctalia = true;
+    rustscan = true;
   };
 
   nixosModules = with self.nixosModules; [
@@ -62,6 +63,7 @@ let
     broot
     zellij
     noctalia
+    rustscan
   ];
 
   homeModules = with self.homeModules; [
