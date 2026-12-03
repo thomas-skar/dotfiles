@@ -1,4 +1,4 @@
-{ self, inputs, ... }:
+{ inputs, ... }:
 {
   flake.nixosModules.home-manager = {
     imports = [ inputs.home-manager.nixosModules.home-manager ];
@@ -9,20 +9,12 @@
       startAsUserService = false;
       backupFileExtension = "bak";
       overwriteBackup = true;
-      sharedModules = [ self.homeModules.home-manager ];
+      sharedModules = [
+        {
+          programs.home-manager.enable = true;
+        }
+      ];
     };
   };
 
-  flake.homeModules.home-manager = { lib, ... }: {
-    options.custom = {
-      repo = lib.mkOption {
-        type = lib.types.str;
-        default = "";
-      };
-    };
-
-    config = {
-      programs.home-manager.enable = true;
-    };
-  };
 }

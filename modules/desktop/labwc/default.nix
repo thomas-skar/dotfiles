@@ -1,4 +1,8 @@
-{ self, inputs, ... }:
+{
+  # self,
+  inputs,
+  ...
+}:
 {
   flake.nixosModules.labwc = { pkgs, ... }: {
     environment.systemPackages = [ pkgs.labwc ];
@@ -14,7 +18,7 @@
       ELECTRON_OZONE_PLATFORM_HINT = "wayland";
     };
 
-    home-manager.sharedModules = [ self.homeModules.labwc ];
+    # home-manager.sharedModules = [ self.homeModules.labwc ];
   };
 
   flake.homeModules.labwc =

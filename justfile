@@ -1,8 +1,3 @@
-# symlink recipes
-mod symlink "symlink.just"
-
-# (s)ym(l)ink (a)ll
-alias sla := symlink::all
 
 [private]
 default:

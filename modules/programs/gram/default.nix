@@ -83,6 +83,7 @@
 
           home.activation.gram = lib.mkAfter ''
             if [[ -n "${cfg.repo}" ]]; then
+              mkdir -p "$HOME/.config/gram"
               ln -sf "${cfg.repo}/modules/programs/gram/settings.jsonc" "$HOME/.config/gram/settings.jsonc"
               ln -sf "${cfg.repo}/modules/programs/gram/keymap.jsonc" "$HOME/.config/gram/keymap.jsonc"
             fi

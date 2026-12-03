@@ -5,6 +5,18 @@
   ...
 }:
 let
+  custom = {
+    repo = "/home/thomas/code/dotfiles";
+    fish = true;
+    yazi = false;
+    gram = true;
+    kitty = true;
+    labwc = true;
+    broot = false;
+    zellij = true;
+    noctalia = true;
+  };
+
   nixosModules = with self.nixosModules; [
     # dependencies
     home-manager
@@ -39,9 +51,21 @@ let
     microsoft-teams
   ];
 
-  homeModules = with self.homeModules; [
-    # desktop
+  customHomeModules = with self.homeModules; [
+    custom-options # IMPORTANT
+
+    fish
+    yazi
+    gram
+    kitty
+    labwc
+    broot
+    zellij
     noctalia
+  ];
+
+  homeModules = with self.homeModules; [
+    neovim
 
     # settings
     git
@@ -56,10 +80,8 @@ let
 
     # programs
     foot
-    gram
     gimp
     yaak
-    kitty
     ghidra
     spotify
     ghostty
@@ -84,7 +106,6 @@ let
     fzf
     argo
     witr
-    fish
     bash
     just
     mise
@@ -97,7 +118,6 @@ let
     sqlit
     xleak
     zoxide
-    zellij
     direnv
     devenv
     lazygit
@@ -113,6 +133,8 @@ let
   ];
 in
 {
+  flake.homeModules.custom = { };
+
   # nixos (system-manager) configuration
   flake.nixosModules.system-configuration = { pkgs, ... }: {
     imports = nixosModules;
@@ -177,30 +199,9 @@ in
 
   # home(-manager) configuration
   flake.homeModules.home-configuration = {
-    imports = homeModules ++ [ inputs.neovim.homeModules.default ]; # TODO: move
+    imports = customHomeModules ++ homeModules;
 
-    # TODO: neovim module
-    neovim = {
-      enable = true;
-      defaultEditor = true;
-      copilot = true;
-      symlinkPath = "/home/thomas/code/nvim";
-    };
-    # TODO: neovim module
-    neovide = {
-      enable = true;
-      font = "IosevkaCustom Nerd Font";
-      guiFont = "IosevkaCustom Nerd Font:h12";
-    };
-    # TODO: separate module
-    custom = {
-      repo = "/home/thomas/code/dotfiles";
-      gram = true;
-      kitty = true;
-      noctalia = true;
-      zellij = true;
-      labwc = true;
-    };
+    custom = custom;
 
     home = {
       username = "thomas";
