@@ -13,5 +13,7 @@
 
       mise.enable = config.programs.mise.enable;
     };
+
+    programs.bash.enable = true;
   };
 }
