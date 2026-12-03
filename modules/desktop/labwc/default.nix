@@ -1,5 +1,4 @@
 {
-  # self,
   inputs,
   ...
 }:
@@ -17,8 +16,6 @@
       QT_QPA_PLATFORM = "wayland";
       ELECTRON_OZONE_PLATFORM_HINT = "wayland";
     };
-
-    # home-manager.sharedModules = [ self.homeModules.labwc ];
   };
 
   flake.homeModules.labwc =
@@ -75,10 +72,29 @@
 
           wayland.systemd.target = "labwc-session.target";
 
-          # TODO: replace
-          # home.file.".config/labwc/menu.xml".source = ./menu.xml;
-          # home.file.".config/labwc/rc.xml".source = ./rc.xml;
-          # home.file.".local/share/themes/nix/labwc/themerc".source = ./themerc;
+          xdg.configFile = lib.mkMerge [
+            (lib.mkIf (cfg.repo == "") {
+              "labwc/menu.xml" = {
+                source = ./menu.xml;
+                force = true;
+              };
+            })
+            (lib.mkIf (cfg.repo == "") {
+              "labwc/rc.xml" = {
+                source = ./rc.xml;
+                force = true;
+              };
+            })
+          ];
+
+          home.file = lib.mkMerge [
+            (lib.mkIf (cfg.repo == "") {
+              ".local/share/themes/nix/labwc/themerc" = {
+                source = ./themerc;
+                force = true;
+              };
+            })
+          ];
 
           home.activation.labwc = lib.mkAfter ''
             if [[ -n "${cfg.repo}" ]]; then
