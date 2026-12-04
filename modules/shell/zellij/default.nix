@@ -34,12 +34,13 @@
           };
 
           xdg.configFile = lib.mkMerge [
-            (lib.mkIf (cfg.repo == "") {
+            {
               "zellij/config.kdl" = {
+                enable = cfg.repo == "";
                 source = ./config.kdl;
                 force = true;
               };
-            })
+            }
           ];
 
           programs.fish.shellAbbrs = {

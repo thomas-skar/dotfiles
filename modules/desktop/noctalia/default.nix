@@ -32,12 +32,18 @@
         };
 
         xdg.configFile = lib.mkMerge [
-          (lib.mkIf (cfg.repo == "") {
-            "noctalia/config.toml".source = ./config.toml;
-          })
-          (lib.mkIf (cfg.repo == "") {
-            "noctalia/palettes/custom.json".source = ./palette.json;
-          })
+          {
+            "noctalia/config.toml" = {
+              enable = cfg.repo == "";
+              source = ./config.toml;
+              force = true;
+            };
+            "noctalia/palettes/custom.json" = {
+              enable = cfg.repo == "";
+              source = ./palette.json;
+              force = true;
+            };
+          }
         ];
 
         xdg.desktopEntries."dev.noctalia.Noctalia" = {

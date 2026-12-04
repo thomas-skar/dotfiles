@@ -29,12 +29,18 @@
           };
 
           xdg.configFile = lib.mkMerge [
-            (lib.mkIf (cfg.repo == "") {
-              "broot/conf.hjson".source = ./conf.hjson;
-            })
-            (lib.mkIf (cfg.repo == "") {
-              "broot/verbs.hjson".source = ./verbs.hjson;
-            })
+            {
+              "broot/conf.hjson" = {
+                enable = cfg.repo == "";
+                source = ./conf.hjson;
+                force = true;
+              };
+              "broot/verbs.hjson" = {
+                enable = cfg.repo == "";
+                source = ./verbs.hjson;
+                force = true;
+              };
+            }
           ];
 
           home.activation.broot = lib.mkAfter ''

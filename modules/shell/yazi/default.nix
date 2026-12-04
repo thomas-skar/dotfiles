@@ -36,24 +36,23 @@
           };
 
           xdg.configFile = lib.mkMerge [
-            (lib.mkIf (cfg.repo == "") {
+            {
               "yazi/keymap.toml" = {
+                enable = cfg.repo == "";
                 source = ./keymap.toml;
                 force = true;
               };
-            })
-            (lib.mkIf (cfg.repo == "") {
               "yazi/theme.toml" = {
+                enable = cfg.repo == "";
                 source = ./theme.toml;
                 force = true;
               };
-            })
-            (lib.mkIf (cfg.repo == "") {
               "yazi/yazi.toml" = {
+                enable = cfg.repo == "";
                 source = ./yazi.toml;
                 force = true;
               };
-            })
+            }
           ];
 
           xdg.desktopEntries.yazi = {

@@ -23,25 +23,25 @@
         };
 
         xdg.configFile = lib.mkMerge [
-          (lib.mkIf (cfg.repo == "") {
+          {
             "kitty/kitty.conf" = {
+              enable = cfg.repo == "";
               source = ./kitty.conf;
               force = true;
             };
-          })
-          (lib.mkIf (cfg.repo == "") {
             "kitty/quick-access-terminal.conf" = {
+              enable = cfg.repo == "";
               source = ./quick-access-terminal.conf;
               force = true;
             };
-          })
+          }
         ];
 
         home.activation.kitty = lib.mkAfter ''
           if [[ -n "${cfg.repo}" ]]; then
             mkdir -p "$HOME/.config/kitty"
-            ln -sf "${cfg.repo}/modules/programs/kitty/kitty.conf" "$HOME/.config/kitty/kitty.conf"
-            ln -sf "${cfg.repo}/modules/programs/kitty/quick-access-terminal.conf" "$HOME/.config/kitty/quick-access-terminal.conf"
+            ln -sf "${cfg.repo}/modules/programs/kitty/kitty.conf" "$HOME/.config/kitty/kitty.conf" || true
+            ln -sf "${cfg.repo}/modules/programs/kitty/quick-access-terminal.conf" "$HOME/.config/kitty/quick-access-terminal.conf" || true
           fi
         '';
       };

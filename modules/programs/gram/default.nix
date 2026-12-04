@@ -52,12 +52,19 @@
           };
 
           xdg.configFile = lib.mkMerge [
-            (lib.mkIf (cfg.repo == "") {
-              "gram/settings.jsonc".source = ./settings.jsonc;
-            })
-            (lib.mkIf (cfg.repo == "") {
-              "gram/keymap.jsonc".source = ./keymap.jsonc;
-            })
+            {
+              "gram/settings.jsonc" = {
+                enable = cfg.repo == "";
+                source = ./settings.jsonc;
+                force = true;
+              };
+
+              "gram/keymap.jsonc" = {
+                enable = cfg.repo == "";
+                source = ./keymap.jsonc;
+                force = true;
+              };
+            }
           ];
 
           xdg.desktopEntries."app.liten.Gram" = {
