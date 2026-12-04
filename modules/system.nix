@@ -7,6 +7,7 @@
 let
   custom = {
     repo = "/home/thomas/code/dotfiles";
+    gh = true;
     fish = true;
     yazi = false;
     gram = true;
@@ -55,6 +56,7 @@ let
   customHomeModules = with self.homeModules; [
     custom-options # IMPORTANT
 
+    gh
     fish
     yazi
     gram
@@ -96,7 +98,6 @@ let
     system-config-printer
 
     # shell tools, etc
-    gh
     uv
     fd
     sd
