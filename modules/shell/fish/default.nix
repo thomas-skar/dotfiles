@@ -98,16 +98,22 @@
             (lib.mkIf (cfg.repo == "") configFiles)
           ];
 
+          # TODO: for each
           home.activation.fish = lib.mkAfter ''
             if [[ -n "${cfg.repo}" ]]; then
               mkdir -p "$HOME/.config/fish"
               mkdir -p "$HOME/.config/functions"
 
-              function_array=(${lib.escapeShellArgs functions})
-
-              for function_name in "''${function_array[@]}"; do
-                ln -sf "${cfg.repo}/modules/shell/fish/functions/''${function_name}.fish" "$HOME/.config/functions/''${function_name}.fish"
-              done
+              ln -sf "${cfg.repo}/modules/shell/fish/functions/activate.fish" "$HOME/.config/fish/functions/activate.fish"
+              ln -sf "${cfg.repo}/modules/shell/fish/functions/dependabot.fish" "$HOME/.config/fish/functions/dependabot.fish"
+              ln -sf "${cfg.repo}/modules/shell/fish/functions/desktop.fish" "$HOME/.config/fish/functions/desktop.fish"
+              ln -sf "${cfg.repo}/modules/shell/fish/functions/gbn.fish" "$HOME/.config/fish/functions/gbn.fish"
+              ln -sf "${cfg.repo}/modules/shell/fish/functions/ghpr.fish" "$HOME/.config/fish/functions/ghpr.fish"
+              ln -sf "${cfg.repo}/modules/shell/fish/functions/ghr.fish" "$HOME/.config/fish/functions/ghr.fish"
+              ln -sf "${cfg.repo}/modules/shell/fish/functions/prc.fish" "$HOME/.config/fish/functions/prc.fish"
+              ln -sf "${cfg.repo}/modules/shell/fish/functions/prm.fish" "$HOME/.config/fish/functions/prm.fish"
+              ln -sf "${cfg.repo}/modules/shell/fish/functions/prms.fish" "$HOME/.config/fish/functions/prms.fish"
+              ln -sf "${cfg.repo}/modules/shell/fish/functions/whoami.fish" "$HOME/.config/fish/functions/whoami.fish"
             fi
           '';
         };
