@@ -21,6 +21,7 @@ let
     enable = {
       neovim = true;
       neovide = true;
+      opencode = true;
     };
 
     settings = {
@@ -36,45 +37,54 @@ let
     };
   };
 
-  nixosModules = with self.nixosModules; [
-    # dependencies
-    home-manager
-    system-graphics
+  nixosOptions = {
+    enable = {
+      opencode = true;
+    };
+  };
 
-    # desktop environment
-    labwc
-    noctalia
+  nixosModules =
+    with self.nixosModules;
+    [
+      # dependencies
+      home-manager
+      system-graphics
 
-    # settings
-    sql
-    xdg
-    apparmor
-    etc-shells
+      # desktop environment
+      labwc
+      noctalia
 
-    # services
-    gdm
-    keyd
-    aide
-    podman
-    systemd
-    thinkfan
-    jottacloud
+      # settings
+      sql
+      xdg
+      apparmor
+      etc-shells
 
-    # programs
-    slack
-    signal
-    obsidian
-    chromium
-    protonmail
-    onepassword
-    microsoft-teams
-  ];
+      # services
+      gdm
+      keyd
+      aide
+      podman
+      systemd
+      thinkfan
+      jottacloud
+
+      # programs
+      slack
+      signal
+      obsidian
+      chromium
+      protonmail
+      onepassword
+      microsoft-teams
+    ]
+    ++ [
+      self.modules.nixos.default
+    ];
 
   customHomeModules =
     with self.homeModules;
     [
-      custom-options # IMPORTANT
-
       gh
       fish
       yazi
@@ -86,7 +96,10 @@ let
       noctalia
       rustscan
     ]
-    ++ [ inputs.neovim.homeModules.default ];
+    ++ [
+      inputs.neovim.homeModules.default
+      self.modules.homeManager.default
+    ];
 
   homeModules = with self.homeModules; [
     # settings
@@ -154,11 +167,12 @@ let
   ];
 in
 {
-  flake.homeModules.custom = { };
 
   # nixos (system-manager) configuration
   flake.nixosModules.system-configuration = { pkgs, ... }: {
     imports = nixosModules;
+
+    custom = nixosOptions;
 
     environment.systemPackages = [
       pkgs.coreutils
