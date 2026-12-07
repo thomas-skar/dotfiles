@@ -198,11 +198,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796212917,
-        "narHash": "sha256-sh5Q3DQC4U65y3wGDpaxLN8N5NJ14t6Vg4iyPWT7Z7g=",
+        "lastModified": 1796637143,
+        "narHash": "sha256-TlOy/aD5tbboZW7vNSlHQq2uSF6kfCjXP/MORRsbO9A=",
         "ref": "main",
-        "rev": "be39d405071de49936dd4d001e4a0a0467058fef",
-        "revCount": 24,
+        "rev": "1e6b5a273e524afb7b9a1d702e5bc32bb8e40e52",
+        "revCount": 49,
         "type": "git",
         "url": "https://codeberg.org/skarre-r/nvim"
       },

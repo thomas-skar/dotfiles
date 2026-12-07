@@ -17,6 +17,23 @@ let
     zellij = true;
     noctalia = true;
     rustscan = true;
+
+    enable = {
+      neovim = true;
+      neovide = true;
+    };
+
+    settings = {
+      neovim = {
+        defaultEditor = true;
+        copilot = true;
+        symlinkPath = "/home/thomas/code/nvim";
+      };
+      neovide = {
+        font = "IosevkaCustom Nerd Font";
+        fontSize = "12";
+      };
+    };
   };
 
   nixosModules = with self.nixosModules; [
@@ -53,24 +70,25 @@ let
     microsoft-teams
   ];
 
-  customHomeModules = with self.homeModules; [
-    custom-options # IMPORTANT
+  customHomeModules =
+    with self.homeModules;
+    [
+      custom-options # IMPORTANT
 
-    gh
-    fish
-    yazi
-    gram
-    kitty
-    labwc
-    broot
-    zellij
-    noctalia
-    rustscan
-  ];
+      gh
+      fish
+      yazi
+      gram
+      kitty
+      labwc
+      broot
+      zellij
+      noctalia
+      rustscan
+    ]
+    ++ [ inputs.neovim.homeModules.default ];
 
   homeModules = with self.homeModules; [
-    neovim
-
     # settings
     git
     ssh
@@ -122,7 +140,7 @@ let
     xleak
     zoxide
     direnv
-    devenv
+    # devenv
     lazygit
     ripgrep
     gh-dash
