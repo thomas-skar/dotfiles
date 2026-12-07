@@ -23,23 +23,25 @@
           disabled = false;
           symbol = "buf ";
           style = "bold blue";
+          format = "| [$symbol($version )]($style)";
         };
 
         bun = {
           disabled = false;
           symbol = "bun ";
           style = "bold red";
+          format = "| [$symbol($version )]($style)";
         };
 
         character = {
           success_symbol = "[❯](bold green)";
           error_symbol = "[❯](bold red)";
-          # TODO: vimcmd
         };
 
         cmd_duration = {
           disabled = false;
           style = "yellow bold";
+          format = "| [$duration]($style) ";
         };
 
         container = {
@@ -52,6 +54,7 @@
           disabled = false;
           symbol = "deno ";
           style = "green bold";
+          format = "| [$symbol($version )]($style)";
         };
 
         directory = {
@@ -75,18 +78,20 @@
           denied_msg = ""; # stop sign
           loaded_msg = " "; # check circle
           unloaded_msg = " "; # x circle
+          format = "| [$symbol$loaded/$allowed]($style) ";
         };
 
         docker_context = {
           disabled = false;
           symbol = "docker ";
           style = "blue bold";
+          format = "| [$symbol$context]($style) ";
         };
 
         dotnet = {
           disabled = false;
           symbol = ".net ";
-          format = "via [$symbol($version)(\\($tfm\\) )]($style)";
+          format = "| [$symbol($version)(\\($tfm\\) )]($style)";
         };
 
         fill = {
@@ -98,7 +103,7 @@
         git_branch = {
           disabled = false;
           always_show_remote = true;
-          format = "on [$symbol($remote_name )$branch]($style) ";
+          format = "| [$symbol($remote_name )$branch]($style) ";
           symbol = "git ";
           style = "bold purple";
           ignore_branches = [ ];
@@ -137,10 +142,11 @@
           symbol = "go ";
           style = "bold cyan";
           not_capable_style = "bold red";
+          format = "| [$symbol($version )]($style)";
         };
 
         guix_shell = {
-          disabled = false;
+          disabled = true;
           symbol = "guix ";
           style = "yellow bold";
         };
@@ -149,6 +155,7 @@
           disabled = false;
           symbol = "helm ";
           style = "bold white";
+          format = "| [$symbol($version )]($style)";
         };
 
         hostname = {
@@ -182,18 +189,18 @@
           disabled = false;
           symbol = "lua ";
           style = "bold blue";
+          format = "| [$symbol($version )]($style)";
         };
 
         memory_usage = {
           disabled = true;
-          symbol = "mem ";
-          threshold = 75;
         };
 
         mise = {
           disabled = false;
           symbol = "mise ";
           style = "bright-red";
+          format = "| [$symbol$health]($style) ";
         };
 
         nix_shell = {
@@ -204,12 +211,14 @@
           pure_msg = "p";
           unknown_msg = "?";
           heuristic = false;
+          format = "| [$symbol$state( \($name\))]($style) ";
         };
 
         nodejs = {
           disabled = false;
           symbol = "node ";
           style = "bold green";
+          format = "| [$symbol($version )]($style)";
         };
 
         os = {
@@ -225,17 +234,23 @@
 
         python = {
           disabled = false;
-          format = "via [$pyenv_prefix$symbol($version )(\(venv:$virtualenv\) )]($style)";
+          format = "| [$pyenv_prefix$symbol($version )(\(venv:$virtualenv\) )]($style)";
           version_format = "$major.$minor";
           symbol = "py ";
           style = "yellow bold";
           pyenv_prefix = "pyenv ";
         };
 
+        ruby = {
+          symbol = "ruby ";
+          format = "| [$symbol($version )]($style)";
+        };
+
         rust = {
           disabled = false;
           symbol = "rs ";
           style = "bold red";
+          format = "| [$symbol($version )]($style)";
         };
 
         shell = {
@@ -264,12 +279,14 @@
           disabled = false;
           symbol = "sudo ";
           style = "bold blue";
+          format = "| [$symbol]($style)";
         };
 
         terraform = {
           disabled = false;
           symbol = "tf ";
           style = "bold 105";
+          format = "| [$symbol$workspace]($style) ";
         };
 
         time = {
@@ -282,6 +299,7 @@
           style_root = "red bold";
           style_user = "yellow bold";
           show_always = false;
+          format = "[$user]($style) | ";
         };
 
         vcs = {
@@ -294,6 +312,7 @@
           disabled = false;
           symbol = "z ";
           style = "bold yellow";
+          format = "| [$symbol($version )]($style)";
         };
 
         # ------------------
@@ -303,7 +322,7 @@
         custom.git_user_1 = {
           command = "git config user.name";
           when = "git rev-parse --is-inside-work-tree 2> /dev/null";
-          format = "- [$output]($style)";
+          format = "| [$output]($style)";
           style = "dimmed white";
           require_repo = true;
         };
