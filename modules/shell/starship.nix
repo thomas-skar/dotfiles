@@ -11,7 +11,7 @@
       enableNushellIntegration = config.programs.nushell.enable;
 
       settings = {
-        format = "$all$custom$line_break$status$container$shell$character";
+        format = "$kubernetes$all$custom$line_break$status$container$shell$character";
         add_newline = false;
         follow_symlinks = true;
 
@@ -168,7 +168,7 @@
         kubernetes = {
           disabled = false;
           symbol = "k8s ";
-          format = "[\\[$context\\]]($style) "; # $symbol
+          format = "[\\[$context\\]]($style)\n"; # $symbol
           style = "red";
           contexts = [ ];
           context_aliases = { };
