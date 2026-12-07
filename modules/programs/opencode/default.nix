@@ -24,6 +24,9 @@
       pkgs,
       ...
     }:
+    let
+      symlinkPath = config.custom.settings.symlinkPath;
+    in
     {
       options = {
         custom.enable.opencode = lib.mkEnableOption "opencode";
@@ -33,14 +36,20 @@
         programs.opencode = {
           enable = true;
           web.enable = false;
-          mutableSettings = true;
-          settings = {
-            autoupdate = false;
-          };
         };
 
         home.packages = with pkgs; [
           opencode-desktop
+        ];
+
+        xdg.configFile = lib.mkMerge [
+          {
+            "opencode/settings.jsonc" = {
+              enable = symlinkPath == "";
+              source = ./opencode.jsonc;
+              force = true;
+            };
+          }
         ];
 
         programs.fish.shellAbbrs = lib.mkMerge [
@@ -49,6 +58,13 @@
             ki = "opencode";
           }
         ];
+
+        home.activation.opencode = lib.mkAfter ''
+          if [[ -n "${symlinkPath}" ]]; then
+            mkdir -p "$HOME/.config/opencode"
+            ln -sf "${symlinkPath}/modules/programs/opencode/opencode.jsonc" "$HOME/.config/opencode/opencode.jsonc"
+          fi
+        '';
       };
     };
 }

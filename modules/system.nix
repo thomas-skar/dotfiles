@@ -25,6 +25,7 @@ let
     };
 
     settings = {
+      symlinkPath = "/home/thomas/code/dotfiles";
       neovim = {
         defaultEditor = true;
         copilot = true;
