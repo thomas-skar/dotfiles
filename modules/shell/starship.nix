@@ -69,7 +69,12 @@
         direnv = {
           disabled = false;
           symbol = "direnv ";
-          style = "bold orange";
+          style = "bold bright-yellow";
+          allowed_msg = ""; # thumbs up
+          not_allowed_msg = ""; # thumbs down
+          denied_msg = ""; # stop sign
+          loaded_msg = " "; # check circle
+          unloaded_msg = " "; # x circle
         };
 
         docker_context = {
