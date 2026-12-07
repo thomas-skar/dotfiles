@@ -3,30 +3,30 @@
 default:
     @just --list
 
-# run system-manager switch
-switch:
+[private]
+add:
     git add .
+
+# run system-manager switch
+switch: add
     nix run 'github:numtide/system-manager' --extra-experimental-features "nix-command flakes" --accept-flake-config -- switch --sudo --flake .#systemConfigs.default
 
 alias s := switch
 
 # run system-manager switch with --refresh
-refresh:
-    git add .
+refresh: add
     nix run 'github:numtide/system-manager' --extra-experimental-features "nix-command flakes" -- switch --sudo --refresh --flake .#systemConfigs.default
 
 alias r := refresh
 
 # run system-manager build
-build:
-    git add .
+build: add
     nix run 'github:numtide/system-manager' --extra-experimental-features "nix-command flakes" -- build --flake .#systemConfigs.default
 
 alias b := build
 
 # update nix flake input
-update input="":
-    git add .
+update input="": add
     nix flake update {{ input }}
 
 alias u := update
