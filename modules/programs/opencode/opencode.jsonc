@@ -26,11 +26,17 @@
   "permissions": [
     { "action": "shell", "resource": "*", "effect": "ask" },
     // terminal tools
+    { "action": "shell", "resource": "cd *", "effect": "allow" },
+    { "action": "shell", "resource": "rg *", "effect": "allow" },
+    { "action": "shell", "resource": "fd *", "effect": "allow" },
     { "action": "shell", "resource": "ls *", "effect": "allow" },
     { "action": "shell", "resource": "cat *", "effect": "allow" },
+    { "action": "shell", "resource": "bat *", "effect": "allow" },
     { "action": "shell", "resource": "head *", "effect": "allow" },
     { "action": "shell", "resource": "grep *", "effect": "allow" },
+    { "action": "shell", "resource": "find *", "effect": "allow" },
     { "action": "shell", "resource": "tail *", "effect": "allow" },
+    { "action": "shell", "resource": "sort *", "effect": "allow" },
     { "action": "shell", "resource": "echo *", "effect": "allow" },
     { "action": "shell", "resource": "sleep *", "effect": "allow" },
     // git
@@ -52,6 +58,10 @@
     { "action": "shell", "resource": "uv sync *", "effect": "allow" },
     { "action": "shell", "resource": "uv lock *", "effect": "allow" },
     { "action": "shell", "resource": "uv metadata *", "effect": "allow" },
+    // pnpm
+    { "action": "shell", "resource": "pnpm view *", "effect": "allow" },
+    { "action": "shell", "resource": "pnpm list *", "effect": "allow" },
+    { "action": "shell", "resource": "pnpm config get *", "effect": "allow" },
     // docker/podman
     { "action": "shell", "resource": "docker ps *", "effect": "allow" },
     { "action": "shell", "resource": "podman ps *", "effect": "allow" },
