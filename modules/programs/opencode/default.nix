@@ -1,5 +1,8 @@
 { ... }:
 {
+
+  # TODO: move "opencode" to shell; keep "opencode-desktop" in programs
+
   flake.modules.nixos.opencode = { lib, config, ... }: {
     options = {
       custom.enable.opencode = lib.mkEnableOption "opencode";
