@@ -20,6 +20,10 @@
           "modelID": "glm-5-3-flash",
           "name": "GLM-5.3 Flash Beta",
         },
+        "qwen3-8-27b-fp8": {
+          "modelID": "qwen3-8-27b-fp8",
+          "name": "Qwen-3.8 27B Beta",
+        },
       },
     },
   },
