@@ -22,10 +22,12 @@ let
       neovim = true;
       neovide = true;
       opencode = true;
+      starship = true;
     };
 
     settings = {
       symlinkPath = "/home/thomas/code/dotfiles";
+
       neovim = {
         defaultEditor = true;
         copilot = true;
@@ -160,7 +162,6 @@ let
     gh-dash
     vi-mongo
     argonaut
-    starship
     fastfetch
     television
     lazyjournal

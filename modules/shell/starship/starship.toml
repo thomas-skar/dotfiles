@@ -1,0 +1,466 @@
+"$schema" = "https://starship.rs/config-schema.json"
+
+# DOCS: https://starship.rs/config/
+
+# TODO: enable jj modules
+
+format = "$kubernetes$all$custom$line_break$status$container$shell$character"
+right_format = ""
+scan_timeout = 30
+command_timeout = 500
+add_newline = false
+follow_symlinks = true
+
+[aws]
+disabled = true
+
+[azure]
+disabled = true
+
+[battery]
+disabled = true
+
+[buf]
+format = "| [$symbol($version )]($style)"
+symbol = "buf "
+style = "bold blue"
+disabled = false
+
+[bun]
+format = "| [$symbol($version )]($style)"
+symbol = "bun "
+style = "bold red"
+disabled = false
+
+[c]
+disabled = true
+
+[cpp]
+disabled = true
+
+[character]
+success_symbol = "[❯](bold green)"
+error_symbol = "[❯](bold red)"
+vimcmd_symbol = "[❮](bold green)"
+vimcmd_replace_one_symbol = "[❮](bold purple)"
+vimcmd_replace_symbol = "[❮](bold purple)"
+vimcmd_visual_symbol = "[❮](bold yellow)"
+disabled = false
+
+[cmake]
+disabled = true
+
+[cobol]
+disabled = true
+
+[cmd_duration]
+min_time = 2000
+show_milliseconds = false
+format = "| [$duration]($style) "
+style = "yellow bold"
+disabled = false
+
+[conda]
+disabled = true
+
+[container]
+symbol = "⬢"
+style = "bold red dimmed"
+disabled = false
+
+[crystal]
+disabled = true
+
+[daml]
+disabled = true
+
+[dart]
+disabled = true
+
+[deno]
+format = "| [$symbol($version )]($style)"
+symbol = "deno "
+style = "green bold"
+disabled = false
+
+[directory]
+truncation_length = 5
+truncate_to_repo = false
+style = "cyan bold"
+disabled = false
+read_only = "ro "
+read_only_style = "red"
+truncation_symbol = "../"
+home_symbol = "~"
+use_os_path_sep = false
+
+[direnv]
+format = "| [$symbol$loaded/$allowed]($style) "
+symbol = "direnv "
+style = "bold bright-yellow"
+disabled = false
+allowed_msg = ""
+not_allowed_msg = ""
+denied_msg = ""
+loaded_msg = " "
+unloaded_msg = " "
+
+[docker_context]
+format = "| [$symbol$context]($style) "
+symbol = "docker "
+style = "blue bold"
+disabled = false
+
+[dotnet]
+format = "| [$symbol($version)(\\($tfm\\) )]($style)"
+symbol = ".net "
+disabled = false
+
+[elixir]
+disabled = true
+
+[elm]
+disabled = true
+
+[erlang]
+disabled = true
+
+[fennel]
+disabled = true
+
+[fill]
+symbol = "."
+style = "bold black"
+disabled = false
+
+[fortran]
+disabled = true
+
+[fossil_branch]
+disabled = true
+
+[fossil_metrics]
+disabled = true
+
+[gcloud]
+disabled = true
+
+[git_branch]
+always_show_remote = true
+format = "| [$symbol($remote_name )$branch]($style) "
+symbol = "git "
+style = "bold purple"
+disabled = false
+
+[git_commit]
+style = "green bold"
+tag_disabled = true
+tag_symbol = " tag "
+disabled = false
+
+[git_state]
+style = "bold yellow"
+disabled = false
+
+[git_metrics]
+disabled = true
+
+[git_status]
+style = "red bold"
+ahead = "⇡"
+behind = "⇣"
+diverged = "⇕"
+renamed = "»"
+deleted = "✘"
+ignore_submodules = true
+disabled = false
+
+[gleam]
+disabled = true
+
+[golang]
+format = "| [$symbol($version )]($style)"
+symbol = "go "
+style = "bold cyan"
+not_capable_style = "bold red"
+disabled = false
+
+[guix_shell]
+disabled = true
+
+[gradle]
+disabled = true
+
+[haskell]
+disabled = true
+
+[haxe]
+disabled = true
+
+[helm]
+format = "| [$symbol($version )]($style)"
+symbol = "helm "
+style = "bold white"
+disabled = false
+
+[hostname]
+ssh_only = true
+ssh_symbol = "ssh "
+style = "bold dimmed green"
+disabled = false
+
+[java]
+disabled = true
+
+[jj_bookmark]
+disabled = true
+
+[jj_change]
+disabled = true
+
+[jj_metrics]
+disabled = true
+
+[jj_status]
+disabled = true
+
+[jobs]
+disabled = true
+
+[julia]
+disabled = true
+
+[kotlin]
+disabled = true
+
+[kubernetes]
+symbol = "k8s "
+format = "[\\[$context\\]]($style)\n"
+style = "red"
+contexts = []
+disabled = false
+
+[line_break]
+disabled = false
+
+[localip]
+ssh_only = true
+style = "yellow bold"
+disabled = false
+
+[lua]
+format = "| [$symbol($version )]($style)"
+symbol = "lua "
+style = "bold blue"
+disabled = false
+
+[maven]
+disabled = true
+
+[memory_usage]
+disabled = true
+
+[meson]
+disabled = true
+
+[hg_branch]
+disabled = true
+
+[hg_state]
+disabled = true
+
+[mise]
+symbol = "mise "
+style = "bright-red"
+format = "| [$symbol$health]($style) "
+disabled = false
+
+[mojo]
+disabled = true
+
+[nats]
+disabled = true
+
+[netns]
+disabled = true
+
+[nim]
+disabled = true
+
+[nix_shell]
+format = "| [$symbol$state( ($name))]($style) "
+symbol = "nix "
+style = "bold blue"
+impure_msg = '\(i\)'
+pure_msg = '\(p\)'
+unknown_msg = '\(?\)'
+disabled = false
+heuristic = false
+
+[nodejs]
+format = "| [$symbol($version )]($style)"
+symbol = "node "
+style = "bold green"
+disabled = false
+
+[ocaml]
+disabled = true
+
+[odin]
+disabled = true
+
+[opa]
+disabled = true
+
+[openstack]
+disabled = true
+
+[os]
+disabled = true
+
+[package]
+disabled = true
+
+[perl]
+disabled = true
+
+[php]
+disabled = true
+
+[pijul_channel]
+disabled = true
+
+[pixi]
+disabled = true
+
+[pulumi]
+disabled = true
+
+[purescript]
+disabled = true
+
+[python]
+format = "| [$pyenv_prefix$symbol($version )((venv:$virtualenv) )]($style)"
+version_format = "$major.$minor"
+symbol = "py "
+style = "yellow bold"
+pyenv_prefix = "pyenv "
+disabled = false
+
+[quarto]
+disabled = true
+
+[rlang]
+disabled = true
+
+[raku]
+disabled = true
+
+[red]
+disabled = true
+
+[ruby]
+format = "| [$symbol($version )]($style)"
+symbol = "ruby "
+disabled = false
+
+[rust]
+format = "| [$symbol($version )]($style)"
+symbol = "rs "
+style = "bold red"
+disabled = false
+
+[scala]
+disabled = true
+
+[shell]
+bash_indicator = "bash "
+fish_indicator = ""
+zsh_indicator = "zsh "
+nu_indicator = "nu "
+unknown_indicator = "? "
+format = "[$indicator]($style)"
+style = "dimmed bold"
+disabled = false
+
+[shlvl]
+disabled = true
+
+[singularity]
+disabled = true
+
+[solidity]
+disabled = true
+
+[spack]
+disabled = true
+
+[status]
+disabled = true
+
+[sudo]
+format = "| [$symbol]($style)"
+symbol = "sudo "
+style = "bold blue"
+disabled = false
+
+[swift]
+disabled = true
+
+[terraform]
+format = "| [$symbol$workspace]($style) "
+symbol = "tf "
+style = "bold 105"
+disabled = false
+
+[time]
+disabled = true
+
+[typst]
+disabled = true
+
+[username]
+style_root = "red bold"
+style_user = "yellow bold"
+format = "[$user]($style) | "
+show_always = false
+disabled = false
+
+[vagrant]
+disabled = true
+
+[vlang]
+disabled = true
+
+[vcs]
+order = ["git"]
+git_modules = "$git_branch$git_commit$git_state$git_metrics$git_status"
+disabled = false
+
+[vcsh]
+disabled = true
+
+[xmake]
+disabled = true
+
+[zig]
+format = "| [$symbol($version )]($style)"
+symbol = "zig "
+style = "bold yellow"
+disabled = false
+
+[custom.git_user_1]
+command = "git config user.name"
+when = "git rev-parse --is-inside-work-tree 2> /dev/null"
+require_repo = true
+description = "git username"
+style = "dimmed white"
+format = "| [$output]($style)"
+
+[custom.git_user_2]
+command = "git config user.email"
+when = "git rev-parse --is-inside-work-tree 2> /dev/null"
+require_repo = true
+description = "git email"
+style = "dimmed white"
+format = " [\\($output\\)]($style)"
