@@ -56,6 +56,7 @@
           {
             ai = "opencode";
             ki = "opencode";
+            claude = "opencode";
           }
         ];
 
