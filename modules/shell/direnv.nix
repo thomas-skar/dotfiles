@@ -11,7 +11,7 @@
 
       nix-direnv.enable = true;
 
-      mise.enable = config.programs.mise.enable;
+      mise.enable = false;
     };
 
     programs.bash.enable = true;
