@@ -167,11 +167,16 @@ disabled = true
 
 [git_status]
 style = "red bold"
-ahead = "⇡"
-behind = "⇣"
-diverged = "⇕"
-renamed = "»"
-deleted = "✘"
+conflicted = "C"
+ahead = "A"  # "⇡"
+behind = "B"  # "⇣"
+diverged = "D"  # "⇕"
+untracked = "?"
+modified = "!"
+staged = "+"
+renamed = "R"  # "»"
+deleted = "X"  # "✘"
+typechanged = "T"
 ignore_submodules = true
 disabled = false
 

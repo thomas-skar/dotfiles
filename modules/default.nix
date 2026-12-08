@@ -1,5 +1,6 @@
 { self, ... }:
 {
+  # NOTE: nixos
   flake.modules.nixos.default = { lib, ... }: {
     options = {
       custom.settings = {
@@ -15,6 +16,7 @@
     ];
   };
 
+  # NOTE: home-manager
   flake.modules.homeManager.default = { lib, ... }: {
     options = {
       custom.repo = lib.mkOption {
