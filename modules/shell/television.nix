@@ -17,7 +17,7 @@
         ui = {
           status_bar.hidden = false;
           preview_panel.hidden = false;
-          help_panel.hidden = false;
+          help_panel.hidden = true;
         };
       };
       channels = {
