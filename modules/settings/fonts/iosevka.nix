@@ -6,24 +6,18 @@
     fonts-iosevka =
       { pkgs, ... }:
       let
-        # TODO: remove extra weights/ widths ?
         iosevka = pkgs.iosevka.override {
           set = "Custom";
           privateBuildPlan = ''
             [buildPlans.IosevkaCustom]
             family = "Iosevka Custom"
-            spacing = "normal"
+            spacing = "term"
             serifs = "sans"
-            noCvSs = true
-            exportGlyphNames = false
+            noCvSs = false
+            exportGlyphNames = true
 
-              [buildPlans.IosevkaCustom.variants]
-              inherits = "ss14"
-
-            [buildPlans.IosevkaCustom.weights.Light]
-            shape = 300
-            menu = 300
-            css = 300
+              [buildPlans.IosevkaCustom.ligations]
+              inherits = "dlig"
 
             [buildPlans.IosevkaCustom.weights.Regular]
             shape = 400
@@ -45,11 +39,6 @@
             menu = 5
             css = "normal"
 
-            [buildPlans.IosevkaCustom.widths.SemiExtended]
-            shape = 658
-            menu = 6
-            css = "semi-expanded"
-
             [buildPlans.IosevkaCustom.widths.Extended]
             shape = 720
             menu = 7
@@ -69,20 +58,10 @@
           '';
         };
 
-        iosevka-nerd = iosevka.overrideAttrs (oldAttrs: {
-          nativeBuildInputs = (oldAttrs.nativeBuildInputs or [ ]) ++ [ pkgs.nerd-font-patcher ];
-          postInstall = (oldAttrs.postInstall or "") + ''
-            mkdir -p $out/share/fonts/truetype/nerd
-            for f in $out/share/fonts/truetype/*.ttf; do
-              nerd-font-patcher --complete --outputdir $out/share/fonts/truetype/nerd "$f"
-              rm "$f"
-            done
-          '';
-        });
       in
       {
         home.packages = [
-          iosevka-nerd
+          iosevka
         ];
       };
   };

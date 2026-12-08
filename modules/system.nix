@@ -34,7 +34,7 @@ let
         symlinkPath = "/home/thomas/code/nvim";
       };
       neovide = {
-        font = "IosevkaCustom Nerd Font";
+        font = "Iosevka Custom";
         fontSize = "12";
       };
     };
