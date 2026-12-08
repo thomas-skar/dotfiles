@@ -44,9 +44,9 @@
 
         xdg.configFile = lib.mkMerge [
           {
-            "opencode/cli.jsonc" = {
+            "opencode/cli.json" = {
               enable = symlinkPath == "";
-              source = ./cli.jsonc;
+              source = ./cli.json;
               force = true;
             };
             "opencode/settings.jsonc" = {
@@ -68,7 +68,7 @@
         home.activation.opencode = lib.mkAfter ''
           if [[ -n "${symlinkPath}" ]]; then
             mkdir -p "$HOME/.config/opencode"
-            ln -sf "${symlinkPath}/modules/programs/opencode/cli.jsonc" "$HOME/.config/opencode/cli.jsonc"
+            ln -sf "${symlinkPath}/modules/programs/opencode/cli.json" "$HOME/.config/opencode/cli.json"
             ln -sf "${symlinkPath}/modules/programs/opencode/opencode.jsonc" "$HOME/.config/opencode/opencode.jsonc"
           fi
         '';
