@@ -1,11 +1,13 @@
 {
   "$schema": "https://opencode.ai/config.json",
   "autoupdate": false,
+  "formatter": true,
+  "warming": true,
   "providers": {
     "intility": {
       "name": "Intility Inference",
       "env": ["INTILITY_API_KEY"],
-      "package": "aisdk:@ai-sdk/openai-compatible", // vs @opencode/ai/providers/openai-compatible ?
+      "package": "aisdk:@ai-sdk/openai-compatible",
       "settings": {
         "baseURL": "https://api.ai.intility.app/v1",
       },
@@ -21,5 +23,17 @@
       },
     },
   },
+  "permissions": [
+    { "action": "shell", "resource": "*", "effect": "ask" },
+    { "action": "shell", "resource": "git status *", "effect": "allow" },
+    { "action": "shell", "resource": "git diff *", "effect": "allow" },
+    { "action": "shell", "resource": "git push *", "effect": "deny" },
+    { "action": "shell", "resource": "git commit *", "effect": "deny" },
+    { "action": "read", "resource": "*", "effect": "allow" },
+    { "action": "read", "resource": "*.env", "effect": "deny" },
+    { "action": "read", "resource": "*.env.*", "effect": "ask" },
+    { "action": "read", "resource": "*.env.example", "effect": "allow" },
+    { "action": "read", "resource": "secrets/*", "effect": "deny" },
+  ],
   "plugins": ["@dietrichgebert/ponytail"],
 }
