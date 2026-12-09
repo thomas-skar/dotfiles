@@ -39,11 +39,14 @@
     { "action": "shell", "resource": "ls *", "effect": "allow" },
     { "action": "shell", "resource": "cat *", "effect": "allow" },
     { "action": "shell", "resource": "bat *", "effect": "allow" },
+    { "action": "shell", "resource": "cut *", "effect": "allow" },
+    { "action": "shell", "resource": "sed *", "effect": "allow" },
     { "action": "shell", "resource": "head *", "effect": "allow" },
     { "action": "shell", "resource": "grep *", "effect": "allow" },
     { "action": "shell", "resource": "find *", "effect": "allow" },
     { "action": "shell", "resource": "tail *", "effect": "allow" },
     { "action": "shell", "resource": "sort *", "effect": "allow" },
+    { "action": "shell", "resource": "uniq *", "effect": "allow" },
     { "action": "shell", "resource": "echo *", "effect": "allow" },
     { "action": "shell", "resource": "sleep *", "effect": "allow" },
     { "action": "shell", "resource": "which *", "effect": "allow" },
@@ -63,6 +66,8 @@
     { "action": "shell", "resource": "go tool *", "effect": "allow" },
     { "action": "shell", "resource": "go build *", "effect": "allow" },
     { "action": "shell", "resource": "go mod why *", "effect": "allow" },
+
+￼
     // uv
     { "action": "shell", "resource": "uv sync *", "effect": "allow" },
     { "action": "shell", "resource": "uv lock *", "effect": "allow" },
@@ -83,6 +88,8 @@
     { "action": "shell", "resource": "gh pr list *", "effect": "allow" },
     { "action": "shell", "resource": "gh pr view *", "effect": "allow" },
     { "action": "shell", "resource": "gh pr view *", "effect": "allow" },
+    // vp
+    { "action": "shell", "resource": "vp install", "effect": "allow" },
     // ---
     { "action": "read", "resource": "*", "effect": "allow" },
     { "action": "read", "resource": "*.env", "effect": "deny" },
@@ -115,7 +122,7 @@
     { "action": "websearch", "resource": "*", "effect": "ask" },
     { "action": "generate_image", "resource": "*", "effect": "deny" },
     { "action": "external_directory", "resource": "*", "effect": "ask" },
-    { "action": "execute", "resource": "*", "effect": "ask" },
+    // { "action": "execute", "resource": "*", "effect": "ask" },
   ],
   "plugins": ["@dietrichgebert/ponytail"],
   "share": "disabled",
