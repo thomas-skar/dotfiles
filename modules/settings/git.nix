@@ -36,6 +36,7 @@
       pfp = "git pull; git fetch --prune";
       gss = "git stash save";
       gsp = "git stash pop";
+      gsl = "git stash list";
     };
   };
 }
