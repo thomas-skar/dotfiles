@@ -74,6 +74,7 @@
     neovim = {
       url = "git+https://codeberg.org/skarre-r/nvim?ref=main";
       inputs.nixpkgs.follows = "nixpkgs";
+      inputs.neovim-nightly.inputs.flake-parts.follows = "flake-parts";
     };
 
   };

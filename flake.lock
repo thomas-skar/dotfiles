@@ -193,16 +193,17 @@
     },
     "neovim": {
       "inputs": {
+        "neovim-nightly": "neovim-nightly",
         "nixpkgs": [
           "nixpkgs"
         ]
       },
       "locked": {
-        "lastModified": 1796817908,
-        "narHash": "sha256-o6Wt3vZTCB/9LNua6mPN9ntjitWl1W8c173stPzkO18=",
+        "lastModified": 1796898116,
+        "narHash": "sha256-cW9UacUrDCAZ9zsORYivwfM71vgWOPaWt5aTZArabVM=",
         "ref": "main",
-        "rev": "e04ab6e697090a2d984925f6b55f8d660cf2159e",
-        "revCount": 56,
+        "rev": "1527120c86ba8afb7eb34a9400d48ba3cd506c6d",
+        "revCount": 59,
         "type": "git",
         "url": "https://codeberg.org/skarre-r/nvim"
       },
@@ -210,6 +211,47 @@
         "ref": "main",
         "type": "git",
         "url": "https://codeberg.org/skarre-r/nvim"
+      }
+    },
+    "neovim-nightly": {
+      "inputs": {
+        "flake-parts": [
+          "flake-parts"
+        ],
+        "neovim-src": "neovim-src",
+        "nixpkgs": [
+          "neovim",
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796860961,
+        "narHash": "sha256-HGLoMj6Ej7Bvo+AXvd7N6g8BzvyVz9PuTviDsweZ85E=",
+        "owner": "nix-community",
+        "repo": "neovim-nightly-overlay",
+        "rev": "9faea3c4fabed0f903f6bfb4c8d9d3ef3982a32c",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nix-community",
+        "repo": "neovim-nightly-overlay",
+        "type": "github"
+      }
+    },
+    "neovim-src": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796839575,
+        "narHash": "sha256-1aaIuglv6tpqAwU6jmeHN/HmxEQLODws2QHPlvPG6fY=",
+        "owner": "neovim",
+        "repo": "neovim",
+        "rev": "86236946a1e5b5b3e1e998dd4799e7391f3d3cc9",
+        "type": "github"
+      },
+      "original": {
+        "owner": "neovim",
+        "repo": "neovim",
+        "type": "github"
       }
     },
     "nixpkgs": {

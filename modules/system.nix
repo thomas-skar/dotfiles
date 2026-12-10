@@ -29,6 +29,7 @@ let
       symlinkPath = "/home/thomas/code/dotfiles";
 
       neovim = {
+        nightly = true;
         defaultEditor = true;
         copilot = true;
         symlinkPath = "/home/thomas/code/nvim";
