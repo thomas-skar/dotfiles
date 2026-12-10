@@ -32,6 +32,7 @@
     { "action": "shell", "resource": "*", "effect": "ask" },
     // terminal tools
     { "action": "shell", "resource": "pwd", "effect": "allow" },
+    { "action": "shell", "resource": "tr *", "effect": "allow" },
     { "action": "shell", "resource": "jq *", "effect": "allow" },
     { "action": "shell", "resource": "cd *", "effect": "allow" },
     { "action": "shell", "resource": "rg *", "effect": "allow" },
@@ -41,6 +42,7 @@
     { "action": "shell", "resource": "bat *", "effect": "allow" },
     { "action": "shell", "resource": "cut *", "effect": "allow" },
     { "action": "shell", "resource": "sed *", "effect": "allow" },
+    { "action": "shell", "resource": "awk *", "effect": "allow" },
     { "action": "shell", "resource": "head *", "effect": "allow" },
     { "action": "shell", "resource": "grep *", "effect": "allow" },
     { "action": "shell", "resource": "find *", "effect": "allow" },
@@ -50,6 +52,7 @@
     { "action": "shell", "resource": "echo *", "effect": "allow" },
     { "action": "shell", "resource": "sleep *", "effect": "allow" },
     { "action": "shell", "resource": "which *", "effect": "allow" },
+    { "action": "shell", "resource": "xargs sed *", "effect": "allow" },
     // git
     { "action": "shell", "resource": "git add *", "effect": "deny" },
     { "action": "shell", "resource": "git log *", "effect": "allow" },
@@ -66,16 +69,26 @@
     { "action": "shell", "resource": "go tool *", "effect": "allow" },
     { "action": "shell", "resource": "go build *", "effect": "allow" },
     { "action": "shell", "resource": "go mod why *", "effect": "allow" },
-
-￼
     // uv
     { "action": "shell", "resource": "uv sync *", "effect": "allow" },
     { "action": "shell", "resource": "uv lock *", "effect": "allow" },
     { "action": "shell", "resource": "uv metadata *", "effect": "allow" },
+    // npm
+    { "action": "shell", "resource": "npm ls *", "effect": "allow" },
+    { "action": "shell", "resource": "npm view *", "effect": "allow" },
     // pnpm
+    { "action": "shell", "resource": "pnpm why *", "effect": "allow" },
     { "action": "shell", "resource": "pnpm view *", "effect": "allow" },
     { "action": "shell", "resource": "pnpm list *", "effect": "allow" },
+    { "action": "shell", "resource": "pnpm audit *", "effect": "allow" },
     { "action": "shell", "resource": "pnpm config get *", "effect": "allow" },
+    { "action": "shell", "resource": "pnpm exec vp fmt *", "effect": "allow" },
+    { "action": "shell", "resource": "pnpm exec tsc -b *", "effect": "allow" },
+    {
+      "action": "shell",
+      "resource": "pnpm exec vp check *",
+      "effect": "allow",
+    },
     // docker/podman
     { "action": "shell", "resource": "docker ps *", "effect": "allow" },
     { "action": "shell", "resource": "podman ps *", "effect": "allow" },
