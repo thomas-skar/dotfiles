@@ -85,6 +85,7 @@ in
       pkd = "podman kube down";
 
       dps = "docker ps -a";
+      dcrmaf = "docker container rm -f $(docker ps -aq)";
     };
 
     systemd.user = {
