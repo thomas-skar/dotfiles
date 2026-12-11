@@ -25,6 +25,8 @@ let
       starship = true;
       fzf = true;
       just = true;
+      bat = true;
+      ripgrep = true;
     };
 
     settings = {
@@ -139,7 +141,6 @@ let
     fd
     sd
     jq
-    bat
     eza
     vim
     k8s
@@ -159,7 +160,6 @@ let
     direnv
     # devenv
     lazygit
-    ripgrep
     gh-dash
     vi-mongo
     argonaut

@@ -1,10 +1,18 @@
+{ ... }:
 {
-  flake.homeModules.ripgrep = {
-    programs.ripgrep.enable = true;
-    programs.ripgrep-all.enable = true;
+  flake.modules.homeManager.ripgrep = { lib, config, ... }: {
+    options = {
+      custom.enable.ripgrep = lib.mkEnableOption "ripgrep";
+    };
 
-    programs.fish.shellAbbrs = {
-      cat = "bat --paging=never";
+    config = lib.mkIf config.custom.enable.ripgrep {
+      programs.ripgrep.enable = true;
+      programs.ripgrep-all.enable = true;
+
+      programs.fish.shellAbbrs = {
+        grep = "rg";
+        ripgrep = "rg";
+      };
     };
   };
 }

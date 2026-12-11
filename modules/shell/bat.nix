@@ -1,19 +1,28 @@
+{ ... }:
 {
-  flake.homeModules.bat = {
-    programs.bat = {
-      enable = true;
-      config = {
-        # TODO
+  flake.modules.homeManager.bat = { lib, config, ... }: {
+    options = {
+      custom.enable.bat = lib.mkEnableOption "bat";
+
+      custom.settings.bat.config = lib.mkOption {
+        type = lib.types.attrs;
+        default = { };
       };
     };
 
-    programs.fish.shellAbbrs = {
-      cat = "bat --paging=never";
-    };
+    config = lib.mkIf config.custom.enable.bat {
+      programs.bat = {
+        enable = true;
+        config = config.custom.settings.bat.config;
+      };
 
-    home.sessionVariables = {
-      # BAT_THEME = "";
-      # BAT_PAGER = "";
+      # TODO: environment variables: BAT_THEME, BAT_PAGER ?
+
+      programs.fish.shellAbbrs = lib.mkMerge [
+        {
+          cat = "bat -P"; # --paging=never
+        }
+      ];
     };
   };
 }

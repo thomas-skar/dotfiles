@@ -35,6 +35,8 @@
       starship
       fzf
       just
+      bat
+      ripgrep
     ];
   };
 }
