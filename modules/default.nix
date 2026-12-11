@@ -34,6 +34,7 @@
       opencode
       starship
       fzf
+      just
     ];
   };
 }

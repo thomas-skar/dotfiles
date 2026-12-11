@@ -1,0 +1,16 @@
+
+[doc("list recipes")]
+[private]
+default:
+    @just --list --global-justfile
+
+# [env("JUST_CHOOSER", "")]
+[doc("run recipe")]
+run recipe="":
+    #!/usr/bin/env bash
+    recipe="{{ recipe }}"
+    if [[ -n "$recipe" ]]; then
+      just --global-justfile "$recipe"
+      exit $?
+    fi
+    just --choose --global-justfile

@@ -24,6 +24,7 @@ let
       opencode = true;
       starship = true;
       fzf = true;
+      just = true;
     };
 
     settings = {
@@ -145,7 +146,6 @@ let
     argo
     witr
     bash
-    just
     mise
     btop
     doxx
