@@ -1,7 +1,0 @@
-- lazydocker
-- hyperfine (benchmark tool)
-- glow (markdown viewer)?
-- fx (json viewer)?
-- wtf (dashboard)
-- duf (disk usage)
-- octosql?
