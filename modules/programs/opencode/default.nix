@@ -28,7 +28,7 @@
       ...
     }:
     let
-      symlinkPath = config.custom.settings.symlinkPath;
+      symlinkDirectory = config.custom.settings.symlinkDirectory;
     in
     {
       options = {
@@ -48,7 +48,7 @@
         xdg.configFile = lib.mkMerge [
           {
             "opencode/settings.jsonc" = {
-              enable = symlinkPath == "";
+              enable = symlinkDirectory == "";
               source = ./opencode.jsonc;
               force = true;
             };
@@ -64,9 +64,9 @@
         ];
 
         home.activation.opencode = lib.mkAfter ''
-          if [[ -n "${symlinkPath}" ]]; then
+          if [[ -n "${symlinkDirectory}" ]]; then
             mkdir -p "$HOME/.config/opencode"
-            ln -sf "${symlinkPath}/modules/programs/opencode/opencode.jsonc" "$HOME/.config/opencode/opencode.jsonc"
+            ln -sf "${symlinkDirectory}/modules/programs/opencode/opencode.jsonc" "$HOME/.config/opencode/opencode.jsonc"
           fi
         '';
       };

@@ -24,7 +24,7 @@
         default = "";
       };
 
-      custom.settings.symlinkPath = lib.mkOption {
+      custom.settings.symlinkDirectory = lib.mkOption {
         type = lib.types.str;
         default = "";
       };
@@ -33,6 +33,7 @@
     imports = with self.modules.homeManager; [
       opencode
       starship
+      fzf
     ];
   };
 }

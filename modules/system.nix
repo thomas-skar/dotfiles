@@ -23,16 +23,17 @@ let
       neovide = true;
       opencode = true;
       starship = true;
+      fzf = true;
     };
 
     settings = {
-      symlinkPath = "/home/thomas/code/dotfiles";
+      symlinkDirectory = "/home/thomas/code/dotfiles";
 
       neovim = {
         nightly = true;
         defaultEditor = true;
         copilot = true;
-        symlinkPath = "/home/thomas/code/nvim";
+        symlinkDirectory = "/home/thomas/code/nvim";
       };
       neovide = {
         font = "Iosevka Custom";
@@ -141,7 +142,6 @@ let
     eza
     vim
     k8s
-    fzf
     argo
     witr
     bash

@@ -7,7 +7,7 @@
 
     config =
       let
-        symlinkPath = config.custom.settings.symlinkPath or "";
+        symlinkDirectory = config.custom.settings.symlinkDirectory or "";
       in
       lib.mkIf config.custom.enable.starship {
         programs.starship = {
@@ -23,7 +23,7 @@
         xdg.configFile = lib.mkMerge [
           {
             "starship.toml" = {
-              enable = symlinkPath == "";
+              enable = symlinkDirectory == "";
               source = ./starship.toml;
               force = true;
             };
@@ -31,8 +31,8 @@
         ];
 
         home.activation.starship = lib.mkAfter ''
-          if [[ -n "${symlinkPath}" ]]; then
-            ln -sf "${symlinkPath}/modules/shell/starship/starship.toml" "$HOME/.config/starship.toml"
+          if [[ -n "${symlinkDirectory}" ]]; then
+            ln -sf "${symlinkDirectory}/modules/shell/starship/starship.toml" "$HOME/.config/starship.toml"
           fi
         '';
       };
