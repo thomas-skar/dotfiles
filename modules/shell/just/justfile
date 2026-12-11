@@ -5,7 +5,7 @@ default:
     @just --list --global-justfile
 
 # [env("JUST_CHOOSER", "")]
-[doc("run recipe")]
+[doc("run global recipe")]
 run recipe="":
     #!/usr/bin/env bash
     recipe="{{ recipe }}"

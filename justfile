@@ -2,7 +2,7 @@
 [doc("list recipes")]
 [private]
 default:
-    @just --list
+    @just --list --justfile {{ justfile() }}
 
 [doc("run recipe")]
 run recipe="":
