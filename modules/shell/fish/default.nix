@@ -52,9 +52,6 @@
               ghrip = "ghr intility procurement";
             };
             shellInit = ''
-              # disable welcome message
-              set -g fish_greeting
-
               # fix paths
               if test -d /run/system-manager/sw/bin
                 fish_add_path /run/system-manager/sw/bin
@@ -83,15 +80,18 @@
               if test -d /home/$USER/.local/share
                 set -gx XDG_DATA_DIRS "$XDG_DATA_DIRS:/home/$USER/.local/share"
               end
+            '';
+            shellInitLast = "";
+            loginShellInit = "";
+            interactiveShellInit = ''
+              # disable welcome message
+              set -g fish_greeting
 
               # override command-not-found
               function fish_command_not_found
                   __fish_default_command_not_found_handler $argv
               end
             '';
-            shellInitLast = "";
-            loginShellInit = "";
-            interactiveShellInit = "";
           };
 
           xdg.configFile = lib.mkMerge [
