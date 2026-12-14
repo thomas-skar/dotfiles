@@ -37,6 +37,8 @@
       just
       bat
       ripgrep
+      dix
+      rom
     ];
   };
 }

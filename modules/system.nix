@@ -27,6 +27,8 @@ let
       just = true;
       bat = true;
       ripgrep = true;
+      dix = true;
+      rom = true;
     };
 
     settings = {
