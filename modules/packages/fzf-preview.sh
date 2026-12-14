@@ -22,6 +22,11 @@ fi
 
 [[ $file = -* ]] && file=./$file
 
+if [[ ! -f "$file" ]]; then
+	echo "$file"
+	exit
+fi
+
 type=$(file --brief --dereference --mime -- "$file")
 
 if [[ ! $type =~ image/ ]]; then
