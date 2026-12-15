@@ -24,6 +24,10 @@
           "modelID": "qwen3-8-27b-fp8",
           "name": "Qwen-3.8 27B Beta",
         },
+        "deepseek-v4-1-flash": {
+          "modelID": "deepseek-v4-1-flash",
+          "name": "DeepSeek V4.1 Flash 1214",
+        },
       },
     },
   },
