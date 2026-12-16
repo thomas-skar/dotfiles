@@ -1,0 +1,57 @@
+auto-update = off
+
+copy-on-select = true
+
+focus-follows-mouse = true
+
+font-family = Iosevka Custom
+font-thicken = true
+
+fullscreen = false
+
+gtk-quick-terminal-layer = top
+gtk-single-instance = detect
+gtk-tabs-location = top
+gtk-titlebar = false
+gtk-titlebar-hide-when-maximized = false
+gtk-titlebar-style = native
+gtk-toolbar-style = flat
+gtk-wide-tabs = true
+
+keybind = global:shift+ctrl+alt+super+period=toggle_quick_terminal
+keybind = shift+ctrl+d=new_split:down
+keybind = shift+ctrl+e=unbind
+keybind = shift+ctrl+f=unbind
+keybind = shift+ctrl+o=unbind
+keybind = shift+ctrl+p=unbind
+
+maximize = false
+
+quick-terminal-autohide = false
+quick-terminal-keyboard-interactivity = exclusive
+quick-terminal-position = top
+quick-terminal-size = 60%
+
+quit-after-last-window-closed = false
+
+right-click-action = context-menu
+
+shell-integration = detect
+shell-integration-features = true
+split-inherit-working-directory = true
+
+tab-inherit-working-directory = false
+
+theme = Monokai Pro
+
+window-decoration = server
+window-inherit-working-directory = false
+window-new-tab-position = end
+window-padding-balance = true
+window-padding-color = extend
+window-padding-x = 8
+window-padding-y = 7
+window-show-tab-bar = auto
+window-theme = ghostty
+
+working-directory = inherit

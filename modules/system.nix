@@ -29,13 +29,17 @@ let
       ripgrep = true;
       dix = true;
       rom = true;
+      ghostty = true;
+      mise = true;
     };
 
     settings = {
       symlinkDirectory = "/home/thomas/code/dotfiles";
 
+      ghostty.nightly = false;
+
       neovim = {
-        nightly = true;
+        nightly = false;
         defaultEditor = true;
         copilot = true;
         symlinkDirectory = "/home/thomas/code/nvim";
@@ -129,7 +133,6 @@ let
     yaak
     ghidra
     spotify
-    ghostty
     epiphany
     qalculate
     librewolf
@@ -149,7 +152,6 @@ let
     argo
     witr
     bash
-    mise
     btop
     doxx
     dust
@@ -173,7 +175,7 @@ let
 in
 {
 
-  # nixos (system-manager) configuration
+  # NOTE: nixos
   flake.nixosModules.system-configuration = { pkgs, ... }: {
     imports = nixosModules;
 
@@ -237,7 +239,7 @@ in
     home-manager.users."thomas" = self.homeModules.home-configuration;
   };
 
-  # home(-manager) configuration
+  # NOTE: home-manager
   flake.homeModules.home-configuration = {
     imports = customHomeModules ++ homeModules;
 
@@ -254,7 +256,7 @@ in
     programs.man.generateCaches = false;
   };
 
-  # system manager config(s)
+  # NOTE: system-manager
   flake.systemConfigs.default = inputs.system-manager.lib.makeSystemConfig {
     modules = [ self.nixosModules.system-configuration ];
 

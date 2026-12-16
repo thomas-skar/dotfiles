@@ -39,6 +39,8 @@
       ripgrep
       dix
       rom
+      ghostty
+      mise
     ];
   };
 }
