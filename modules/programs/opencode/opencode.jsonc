@@ -67,12 +67,16 @@
     { "action": "shell", "resource": "git commit *", "effect": "deny" },
     { "action": "shell", "resource": "git remote -v *", "effect": "allow" },
     // go
+    { "action": "shell", "resource": "go fmt *", "effect": "allow" },
     { "action": "shell", "resource": "go vet *", "effect": "allow" },
     { "action": "shell", "resource": "go list *", "effect": "allow" },
     { "action": "shell", "resource": "go test *", "effect": "allow" },
     { "action": "shell", "resource": "go tool *", "effect": "allow" },
     { "action": "shell", "resource": "go build *", "effect": "allow" },
     { "action": "shell", "resource": "go mod why *", "effect": "allow" },
+    // go related tools
+    { "action": "shell", "resource": "gofmt *", "effect": "allow" },
+    { "action": "shell", "resource": "golangci-lint *", "effect": "allow" },
     // uv
     { "action": "shell", "resource": "uv sync *", "effect": "allow" },
     { "action": "shell", "resource": "uv lock *", "effect": "allow" },
