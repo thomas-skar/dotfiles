@@ -16,6 +16,7 @@
       ];
     in
     {
+      # TODO: custom.enable.fish
       options.custom = {
         fish = lib.mkOption {
           type = lib.types.bool;
@@ -93,6 +94,8 @@
               end
             '';
           };
+
+          home.shell.enableFishIntegration = true;
 
           xdg.configFile = lib.mkMerge [
             (lib.mkIf (cfg.repo == "") configFiles)
