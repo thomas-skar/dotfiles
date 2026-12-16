@@ -133,6 +133,37 @@
         "type": "github"
       }
     },
+    "ghostty": {
+      "inputs": {
+        "flake-compat": [
+          "flake-compat"
+        ],
+        "home-manager": [
+          "home-manager"
+        ],
+        "nixpkgs": [
+          "nixpkgs"
+        ],
+        "systems": [
+          "systems"
+        ],
+        "zig": "zig",
+        "zon2nix": "zon2nix"
+      },
+      "locked": {
+        "lastModified": 1797393461,
+        "narHash": "sha256-jrx1cLDY4FU4Ada3R1nbTL2pogK05OLev3vcGnLLXe8=",
+        "owner": "ghostty-org",
+        "repo": "ghostty",
+        "rev": "5d1dc626f6e6ca98cf6187042837c4c6ca1996f9",
+        "type": "github"
+      },
+      "original": {
+        "owner": "ghostty-org",
+        "repo": "ghostty",
+        "type": "github"
+      }
+    },
     "gitignore": {
       "inputs": {
         "nixpkgs": [
@@ -199,11 +230,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796979487,
-        "narHash": "sha256-OoT+C3ZHoeQuOLgIQcqZgEsmJIKE27AedqUWRG2kKhc=",
+        "lastModified": 1797415280,
+        "narHash": "sha256-r/DW12KExSx9eK/DQXhLo3l3qgL76LRmPNh7DnjC8Q4=",
         "ref": "main",
-        "rev": "eae3ed1f86f61613c993e981639f2bb64603111e",
-        "revCount": 69,
+        "rev": "b4d799276cf9804f9dc344591c9f9e6d6cf649e8",
+        "revCount": 72,
         "type": "git",
         "url": "https://codeberg.org/skarre-r/nvim"
       },
@@ -225,11 +256,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796860961,
-        "narHash": "sha256-HGLoMj6Ej7Bvo+AXvd7N6g8BzvyVz9PuTviDsweZ85E=",
+        "lastModified": 1797326169,
+        "narHash": "sha256-VZgGMe8bkW3JdymVLNgof4rx+49QVEEuOel2+kxzZo4=",
         "owner": "nix-community",
         "repo": "neovim-nightly-overlay",
-        "rev": "9faea3c4fabed0f903f6bfb4c8d9d3ef3982a32c",
+        "rev": "5d889dc832c72a3223e298931a2787edfc58d6b7",
         "type": "github"
       },
       "original": {
@@ -241,11 +272,11 @@
     "neovim-src": {
       "flake": false,
       "locked": {
-        "lastModified": 1796839575,
-        "narHash": "sha256-1aaIuglv6tpqAwU6jmeHN/HmxEQLODws2QHPlvPG6fY=",
+        "lastModified": 1797209705,
+        "narHash": "sha256-En2SYbhRfW+lmyTzVYgNPx6OPSnZwBcVytTqqgvDOjc=",
         "owner": "neovim",
         "repo": "neovim",
-        "rev": "86236946a1e5b5b3e1e998dd4799e7391f3d3cc9",
+        "rev": "f6ee388daee1c62c023de6107b1886764b5942e4",
         "type": "github"
       },
       "original": {
@@ -380,6 +411,7 @@
         "flake-compat": "flake-compat",
         "flake-parts": "flake-parts",
         "flake-utils": "flake-utils",
+        "ghostty": "ghostty",
         "home-manager": "home-manager",
         "import-tree": "import-tree",
         "neovim": "neovim",
@@ -608,6 +640,56 @@
         "owner": "jfroche",
         "ref": "system-manager",
         "repo": "userborn",
+        "type": "github"
+      }
+    },
+    "zig": {
+      "inputs": {
+        "flake-compat": [
+          "ghostty",
+          "flake-compat"
+        ],
+        "nixpkgs": [
+          "ghostty",
+          "nixpkgs"
+        ],
+        "systems": [
+          "ghostty",
+          "systems"
+        ]
+      },
+      "locked": {
+        "lastModified": 1794399419,
+        "narHash": "sha256-KQWeEG3VbPvx7QKfRxL5zBfKBsnvqDOcL8eJFaSyU7M=",
+        "owner": "mitchellh",
+        "repo": "zig-overlay",
+        "rev": "2a2e6c1d56de3dc40626c869df85388e7972b52a",
+        "type": "github"
+      },
+      "original": {
+        "owner": "mitchellh",
+        "repo": "zig-overlay",
+        "type": "github"
+      }
+    },
+    "zon2nix": {
+      "inputs": {
+        "nixpkgs": [
+          "ghostty",
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1791779206,
+        "narHash": "sha256-2eQfccAcXv3LX5wN6ducp5CCcWRnrxgu9PI4y09IkDA=",
+        "owner": "jcollie",
+        "repo": "zon2nix",
+        "rev": "50f67839e45548957a1e924db1fdea7ef4dc5a55",
+        "type": "github"
+      },
+      "original": {
+        "owner": "jcollie",
+        "repo": "zon2nix",
         "type": "github"
       }
     }

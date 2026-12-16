@@ -66,6 +66,14 @@
       flake = false;
     };
 
+    ghostty = {
+      url = "github:ghostty-org/ghostty";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.systems.follows = "systems";
+      inputs.home-manager.follows = "home-manager";
+      inputs.flake-compat.follows = "flake-compat";
+    };
+
     run-or-raise = {
       url = "git+https://codeberg.org/skarre-r/run-or-raise?ref=main";
       inputs.nixpkgs.follows = "nixpkgs";
